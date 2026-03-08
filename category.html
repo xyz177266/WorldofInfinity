@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="World of Infinity - Category Exploration">
+    <title>Category | World of Infinity</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Scripts: GSAP & Lenis -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.27/bundled/lenis.min.js"></script>
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .category-header {
+            text-align: center;
+            padding: 150px 20px 50px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .category-header h1 {
+            font-size: clamp(3rem, 6vw, 5rem);
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
+        .category-header p {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .category-grid-container {
+            padding: 0 5% 100px 5%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .back-nav {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 3rem;
+        }
+
+        .back-nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .back-nav a:hover {
+            color: var(--primary);
+        }
+
+        /* Hide cards by default for JS filtering */
+        .category-card {
+            display: none;
+        }
+
+        .category-card.show {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            animation: fadeInCard 0.5s ease forwards;
+        }
+
+        @keyframes fadeInCard {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body class="loading">
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="preloader-content">
+            <span class="p-text">INITIALIZING SUBSYSTEM</span>
+            <div class="p-bar-container">
+                <div class="p-bar"></div>
+            </div>
+            <span class="p-percentage">0%</span>
+        </div>
+    </div>
+
+
+
+    <!-- Background Elements -->
+    <div class="bg-gradient-1"></div>
+    <div class="bg-gradient-2"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo-container">
+                <img src="logo.png" alt="World of Infinity Logo" class="logo">
+                <span class="logo-text">World of <span class="highlight">Infinity</span></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="index.html#categories" class="active">Categories</a></li>
+                <li><a href="index.html#featured">Featured</a></li>
+                <li><a href="index.html#truth">Universal Truth</a></li>
+            </ul>
+            <div class="language-dropdown">
+                <i class="fas fa-globe"></i>
+                <select id="lang-select" onchange="changeLanguage(this.value)">
+                    <option value="en">English</option>
+                    <option value="ur">Urdu (اردو)</option>
+                    <option value="es">Spanish (Español)</option>
+                    <option value="fr">French (Français)</option>
+                    <option value="ar">Arabic (العربية)</option>
+                </select>
+            </div>
+            <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <main>
+        <div class="category-header">
+            <h1 id="page-title" class="text-gradient">Loading...</h1>
+            <p id="page-subtitle">Exploring deep factual topics</p>
+        </div>
+
+        <div class="back-nav glass"
+            style="padding: 1rem; max-width: 250px; margin: 0 auto 3rem auto; border-radius: 30px;">
+            <a href="index.html#categories" class="magnetic" data-strength="10"><i class="fas fa-arrow-left"></i> Back
+                to Main Layout</a>
+        </div>
+
+        <div class="category-grid-container">
+            <div class="categories-grid" id="main-grid">
+
+                <!-- SCIENCE & TECH (10 Cards) -->
+                <div class="category-card glass gs_reveal_card" data-category="science" data-tilt>
+                    <div class="card-icon"><i class="fas fa-atom"></i></div>
+                    <h3>Science & Cosmos</h3>
+                    <p>There are more stars in the universe than grains of sand on all the beaches on Earth.</p>
+                    <a href="#" class="btn btn-secondary mt-4 magnetic"
+                        style="margin-top: 1.5rem; display: inline-block; padding: 0.5rem 1.5rem; font-size: 0.9rem;"
+                        data-strength="10">Read More</a>
+                </div>
+                <div class="category-card glass gs_reveal_card" data-category="science" data-tilt>
+                    <div class="card-icon"><i class="fas fa-globe-americas"></i></div>
+                    <h3>Our Planet</h3>
+                    <p>Antarctica is classified as a desert because it receives so little precipitation.</p>
+                    <a href="#" class="btn btn-secondary mt-4 magnetic"
+                        style="margin-top: 1.5rem; display: inline-block; padding: 0.5rem 1.5rem; font-size: 0.9rem;"
+                        data-strength="10">Read More</a>
+                </div>
+                <div class="category-card glass gs_reveal_card" data-category="science" data-tilt>
+                    <div class="card-icon"><i class="fas fa-microchip"></i></div>
+                    <h3>Future Tech</h3>
+                    <p>A quantum computer can perform calculations in just 200 seconds that would take classical
+                        supercomputers 10,000 years.</p>
+                    <a href="#" class="btn btn-secondary mt-4 magnetic"
+                        style="margin-top: 1.5rem; display: inline-block; padding: 0.5rem 1.5rem; font-size: 0.9rem;"
+                        data-strength="10">Read More</a>
+                </div>
+                <div class="category-card glass gs_reveal_card" data-category="science" data-tilt>
+                    <div class="card-icon"><i class="fas fa-dna"></i></div>
+                    <h3>Biology & Life</h3>
+                    <p>The human body is made up of approximately 37.2 trillion cells. DNA uncoiled stretches from Earth
+                        to Pluto and back.</p>
+                    <a href="#" class="btn btn-secondary mt-4 magnetic"
+                        style="margin-top: 1.5rem; display: inline-block; padding: 0.5rem 1.5rem; font-size: 0.9rem;"
+                        data-strength="10">Read More</a>
+                </div>
+                <div class="category-card glass gs_reveal_card" data-category="science" data-tilt>
+                    <div class="card-icon"><i class="fas fa-satellite"></i></div>
+                    <h3>Space Probes</h3>
+                    <p>Voyager 1 is the farthest human-made object from Earth, currently traveling through interstellar
+                        space.</p>
+                    <a href="#" class="btn btn-secondary mt-4 magnetic"
+                        style="margin-top: 1.5rem; display: inline-block; padding: 0.5rem 1.5rem; font-size: 0.9rem;"
+                        data-strength="10">Read More</a>
+                </div>
+                <div class="category-card glass gs_reveal_card" data-category="science" data-tilt>
+                    <div class="card-icon"><i class="fas fa-robot"></i></div>
+                    <h3>Artificial Intelligence</h3>
+                    <p>AI models are now capable of folding complex proteins, a problem that puzzled biologists for over
+                        50 years.</p>
+                    <a href="#" class="btn btn-secondary mt-4 magnetic"
+                        style="margin-top: 1.5rem; display: inline-block; padding: 0.5rem 1.5rem; font-size: 0.9rem;"
+                        data-strength="10">Read More</a>
+                </div>
+                <div class="category-card glass gs_reveal_card" data-category="science" data-tilt>
+                    <div class="card-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>Renewable Energy</h3>
+                    <p>The amount of solar energy that strikes the Earth in one hour is more than the entire world
+                        consumes in a year.</p>
+                    <a href="#" class="btn btn-secondary mt-4 magnetic"
+                        style="margin-top: 1.5rem; display: inline-block; padding: 0.5rem 1.5rem; font-size: 0.9rem;"
+                        data-strength="10">Read More</a>
+                </div>
+                <div class="category-card glass gs_reveal_card" data-category="science" data-tilt>
+                    <div class="card-icon"><i class="fas fa-disease"></i></div>
+                    <h3>Microbiology</h3>
+                    <p>There are more bacteria in your mouth right now than there are people on the entire planet.</p>
+                    <a href="#" class="btn btn-secondary mt-4 magnetic"
+                        style="margin-top: 1.5rem; display: inline-block; padding: 0.5rem 1.5rem; font-size: 0.9rem;"
+                        data-strength="10">Read More</a>
+                </div>
+                <div class="category-card glass gs_reveal_card" data-category="science" data-tilt>
+                    <div class="card-icon"><i class="fas fa-meteor"></i></div>
+                    <h3>Astrophysics</h3>
+                    <p>If you fell into a black hole, you would undergo "spaghettification" due to extreme tidal forces.
+                    </p>
+                    <a href="#" class="btn btn-secondary mt-4 magnetic"
+                        style="margin-top: 1.5rem; display: inline-block; padding: 0.5rem 1.5rem; font-size: 0.9rem;"
+                        data-strength="10">Read More</a>
+                </div>
+                <div class="category-card glass gs_reveal_card" data-category="science" data-tilt>
+                    <div class="card-icon"><i class="fas fa-network-wired"></i></div>
+                    <h3>Neuroscience</h3>
+                    <p>The human brain generates about 20 watts of electrical power—enough to power a dim light bulb.
+                    </p>
+                    <a href="#" class="btn btn-secondary mt-4 magnetic"
+                        style="margin-top: 1.5rem; display: inline-block; padding: 0.5rem 1.5rem; font-size: 0.9rem;"
+                        data-strength="10">Read More</a>
+                </div>
+
+                <!-- HISTORY (10 Cards) -->
+                <div class="category-card glass gs_reveal_card" data-category="history" data-tilt>
+                    <div class="card-icon"><i class="fas fa-landmark"></i></div>
+                    <h3>Ancient Egypt</h3>
+                    <p>Cleopatra lived closer in time to the building of the very first iPhone than to the building of
+                        the Great Pyramid.</p>
+                    <a href="#" class="btn btn-secondary mt-4 magnetic"
+                        style="margin-top: 1.5rem; display: inline-block; padding: 0.5rem 1.5rem; font-size: 0.9rem;"
+                        data-strength="10">Read More</a>
+                </div>
+                <div class="category-card glass gs_reveal_card" data-category="history" data-tilt>
+                    <div class="card-icon"><i class="fas fa-chess-knight"></i></div>
+                    <h3>Medieval Times</h3>
+                    <p>The shortest war in human history lasted only 38 minutes between Britain and Zanzibar in 1896.
+                    </p>
+                    <a href="#" class="btn btn-secondary mt-4 magnetic"
+                        style="margin-top: 1.5rem; display: inline-block; padding: 0.5rem 1.5rem; font-size: 0.9rem;"
+                        data-strength="10">Read More</a>
+                </div>
+                <div class="category-card glass gs_reveal_card" data-category="history" data-tilt>
+                    <div class="card-icon"><i class="fas fa-gavel"></i></div>
+                    <h3>Roman Empire</h3>
+                    <p>Ancient Rome was so crowded and noisy that Julius Caesar banned wheeled vehicles from the city
+                        during the day.</p>
+                    <a href="#" class="btn btn-secondary mt-4 magnetic"
+                        style="margin-top: 1.5rem; display: inline-block; padding: 0.5rem 1.5rem; font-size: 0.9rem;"
+                        data-strength="10">Read More</a>
+                </div>
+                <div class="category-card glass gs_reveal_card" data-category="history" data-tilt>
+                    <div class="card-icon"><i class="fas fa-map"></i></div>
+                    <h3>Age of Discovery</h3>
+                    <p>Ferdinand Magellan's expedition was the first to circumnavigate the globe, although he died
+                        before completing it.</p>
+                    <a href="#" class="btn btn-secondary mt-4 magnetic"
+                        style="margin-top: 1.5rem; display: inline-block; padding: 0.5rem 1.5rem; font-size: 0.9rem;"
+                        data-strength="10">Read More</a>
+                </div>
+                <div class="category-card glass gs_reveal_card" data-category="history" data-tilt>
+                    <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>The Vikings</h3>
+                    <p>Vikings did not wear horned helmets into battle; this is a myth created by 19th-century opera
+                        costume designers.</p>
+                    <a href="#" class="btn btn-secondary mt-4 magnetic"
+                        style="margin-top: 1.5rem; display: inline-block; padding: 0.5rem 1.5rem; font-size: 0.9rem;"
+                        data-strength="10">Read More</a>
+                </div>
+                <div class="category-card glass gs_reveal_card" data-category="history" data-tilt>
+                    <div class="card-icon"><i class="fas fa-feather-alt"></i></div>
+                    <h3>The Renaissance</h3>
+                    <p>Leonardo da Vinci could write with one hand and draw with the other simultaneously.</p>
+                    <a href="#" class="btn btn-secondary mt-4 magnetic"
+                        style="margin-top: 1.5rem; display: inline-block; padding: 0.5rem 1.5rem; font-size: 0.9rem;"
+                        data-strength="10">Read More</a>
+                </div>
+                <div class="category-card glass gs_reveal_card" data-category="history" data-tilt>
+                    <div class="card-icon"><i class="fas fa-campground"></i></div>
+                    <h3>Early Hominids</h3>
+                    <p>Homo sapiens coexisted with Neanderthals for thousands of years, and many modern humans carry
+                        Neanderthal DNA.</p>
+                    <a href="#" class="btn btn-secondary mt-4 magnetic"
+                        style="margin-top: 1.5rem; display: inline-block; padding: 0.5rem 1.5rem; font-size: 0.9rem;"
+                        data-strength="10">Read More</a>
+                </div>
+                <div class="category-card glass gs_reveal_card" data-category="history" data-tilt>
+                    <div class="card-icon"><i class="fas fa-monument"></i></div>
+                    <h3>The Maya</h3>
+                    <p>The ancient Maya used a base-20 numbering system, which allowed them to make incredibly accurate
+                        astronomical calculations.</p>
+                    <a href="#" class="btn btn-secondary mt-4 magnetic"
+                        style="margin-top: 1.5rem; display: inline-block; padding: 0.5rem 1.5rem; font-size: 0.9rem;"
+                        data-strength="10">Read More</a>
+                </div>
+                <div class="category-card glass gs_reveal_card" data-category="history" data-tilt>
+                    <div class="card-icon"><i class="fas fa-industry"></i></div>
+                    <h3>Industrial Revolution</h3>
+                    <p>Before the Industrial Revolution, the air in major cities like London was so polluted with coal
+                        smoke it caused widespread illness.</p>
+                    <a href="#" class="btn btn-secondary mt-4 magnetic"
+                        style="margin-top: 1.5rem; display: inline-block; padding: 0.5rem 1.5rem; font-size: 0.9rem;"
+                        data-strength="10">Read More</a>
+                </div>
+                <div class="category-card glass gs_reveal_card" data-category="history" data-tilt>
+                    <div class="card-icon"><i class="fas fa-scroll"></i></div>
+                    <h3>Mesopotamia</h3>
+                    <p>The Code of Hammurabi is one of the oldest deciphered writings of significant length in the
+                        world, dating back to 1754 BC.</p>
+                    <a href="#" class="btn btn-secondary mt-4 magnetic"
+                        style="margin-top: 1.5rem; display: inline-block; padding: 0.5rem 1.5rem; font-size: 0.9rem;"
+                        data-strength="10">Read More</a>
+                </div>
+
+                <!-- ABSTRACT (10 Cards) -->
+                <div class="category-card glass gs_reveal_card" data-category="abstract" data-tilt>
+                    <div class="card-icon"><i class="fas fa-square-root-alt"></i></div>
+                    <h3>Mathematics</h3>
+                    <p>The concept of zero was developed independently by ancient civilizations in the Americas, India,
+                        and Babylon.</p>
+                    <a href="#" class="btn btn-secondary mt-4 magnetic"
+                        style="margin-top: 1.5rem; display: inline-block; padding: 0.5rem 1.5rem; font-size: 0.9rem;"
+                        data-strength="10">Read More</a>
+                </div>
+                <div class="category-card glass gs_reveal_card" data-category="abstract" data-tilt>
+                    <div class="card-icon"><i class="fas fa-brain"></i></div>
+                    <h3>Philosophy</h3>
+                    <p>The "Ship of Theseus" thought experiment questions identity: if every plank is replaced over
+                        time, is it the same ship?</p>
+                    <a href="#" class="btn btn-secondary mt-4 magnetic"
+                        style="margin-top: 1.5rem; display: inline-block; padding: 0.5rem 1.5rem; font-size: 0.9rem;"
+                        data-strength="10">Read More</a>
+                </div>
+                <div class="category-card glass gs_reveal_card" data-category="abstract" data-tilt>
+                    <div class="card-icon"><i class="fas fa-atom"></i></div>
+                    <h3>Quantum Physics</h3>
+                    <p>In quantum mechanics, particles can exist in multiple states at once until observed, a phenomenon
+                        known as superposition.</p>
+                    <a href="#" class="btn btn-secondary mt-4 magnetic"
+                        style="margin-top: 1.5rem; display: inline-block; padding: 0.5rem 1.5rem; font-size: 0.9rem;"
+                        data-strength="10">Read More</a>
+                </div>
+                <div class="category-card glass gs_reveal_card" data-category="abstract" data-tilt>
+                    <div class="card-icon"><i class="fas fa-infinity"></i></div>
+                    <h3>Infinity Types</h3>
+                    <p>There are different sizes of infinity. The infinity of real numbers is larger than the infinity
+                        of whole numbers.</p>
+                    <a href="#" class="btn btn-secondary mt-4 magnetic"
+                        style="margin-top: 1.5rem; display: inline-block; padding: 0.5rem 1.5rem; font-size: 0.9rem;"
+                        data-strength="10">Read More</a>
+                </div>
+                <div class="category-card glass gs_reveal_card" data-category="abstract" data-tilt>
+                    <div class="card-icon"><i class="fas fa-project-diagram"></i></div>
+                    <h3>Chaos Theory</h3>
+                    <p>The Butterfly Effect suggests that highly complex systems are extremely sensitive to initial
+                        conditions, altering outcomes drastically.</p>
+                    <a href="#" class="btn btn-secondary mt-4 magnetic"
+                        style="margin-top: 1.5rem; display: inline-block; padding: 0.5rem 1.5rem; font-size: 0.9rem;"
+                        data-strength="10">Read More</a>
+                </div>
+                <div class="category-card glass gs_reveal_card" data-category="abstract" data-tilt>
+                    <div class="card-icon"><i class="fas fa-ghost"></i></div>
+                    <h3>Nihilism</h3>
+                    <p>Nihilism posits that life is without objective meaning or intrinsic value, challenging
+                        traditional moral paradigms.</p>
+                    <a href="#" class="btn btn-secondary mt-4 magnetic"
+                        style="margin-top: 1.5rem; display: inline-block; padding: 0.5rem 1.5rem; font-size: 0.9rem;"
+                        data-strength="10">Read More</a>
+                </div>
+                <div class="category-card glass gs_reveal_card" data-category="abstract" data-tilt>
+                    <div class="card-icon"><i class="fas fa-shapes"></i></div>
+                    <h3>Geometry</h3>
+                    <p>Non-Euclidean geometry describes spaces that are curved, laying the mathematical foundation for
+                        Einstein's general relativity.</p>
+                    <a href="#" class="btn btn-secondary mt-4 magnetic"
+                        style="margin-top: 1.5rem; display: inline-block; padding: 0.5rem 1.5rem; font-size: 0.9rem;"
+                        data-strength="10">Read More</a>
+                </div>
+                <div class="category-card glass gs_reveal_card" data-category="abstract" data-tilt>
+                    <div class="card-icon"><i class="fas fa-user-astronaut"></i></div>
+                    <h3>Existentialism</h3>
+                    <p>Existentialism emphasizes individual existence, freedom, and choice, proposing that humans define
+                        their own meaning in life.</p>
+                    <a href="#" class="btn btn-secondary mt-4 magnetic"
+                        style="margin-top: 1.5rem; display: inline-block; padding: 0.5rem 1.5rem; font-size: 0.9rem;"
+                        data-strength="10">Read More</a>
+                </div>
+                <div class="category-card glass gs_reveal_card" data-category="abstract" data-tilt>
+                    <div class="card-icon"><i class="fas fa-link"></i></div>
+                    <h3>Entanglement</h3>
+                    <p>Quantum entangled particles remain instantly connected across any distance, defying the speed of
+                        light—what Einstein called "spooky action at a distance".</p>
+                    <a href="#" class="btn btn-secondary mt-4 magnetic"
+                        style="margin-top: 1.5rem; display: inline-block; padding: 0.5rem 1.5rem; font-size: 0.9rem;"
+                        data-strength="10">Read More</a>
+                </div>
+                <div class="category-card glass gs_reveal_card" data-category="abstract" data-tilt>
+                    <div class="card-icon"><i class="fas fa-yin-yang"></i></div>
+                    <h3>Determinism</h3>
+                    <p>Determinism is the philosophical belief that all events are completely determined by previously
+                        existing causes.</p>
+                    <a href="#" class="btn btn-secondary mt-4 magnetic"
+                        style="margin-top: 1.5rem; display: inline-block; padding: 0.5rem 1.5rem; font-size: 0.9rem;"
+                        data-strength="10">Read More</a>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="glass">
+        <div class="footer-content"
+            style="justify-content: center; flex-direction: column; align-items: center; gap: 1rem;">
+            <div class="footer-logo">
+                <span class="font-bold notranslate">World of <span class="highlight">Infinity</span></span>
+            </div>
+            <p>&copy; 2026 World of Infinity. All facts verified.</p>
+        </div>
+    </footer>
+
+    <!-- Vanilla Tilt for 3D effect -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+    <script src="script.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const category = urlParams.get('cat') || 'science';
+
+            // Set dynamic titles based on category
+            const titles = {
+                'science': { title: 'Science & Cosmos', subt: 'Unveiling the mechanics of our universe.' },
+                'history': { title: 'Human History', subt: 'Echoes of civilisations past.' },
+                'abstract': { title: 'Abstract Thought', subt: 'Traversing the boundaries of the mind.' }
+            };
+
+            const data = titles[category] || titles['science'];
+            document.getElementById('page-title').innerText = data.title;
+            document.getElementById('page-subtitle').innerText = data.subt;
+            document.title = `${data.title} | World of Infinity`;
+
+            // Filter cards
+            const allCards = document.querySelectorAll('.category-card');
+            allCards.forEach(card => {
+                if (card.dataset.category === category) {
+                    card.classList.add('show');
+                } else {
+                    card.classList.remove('show');
+                }
+            });
+        });
+    </script>
+
+    <!-- Hidden Google Translate for Custom Dropdown -->
+    <div id="google_translate_element" style="display:none;"></div>
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({ pageLanguage: 'en', includedLanguages: 'en,ur,es,fr,ar', autoDisplay: false }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript"
+        src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+
+</html>
